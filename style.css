@@ -357,3 +357,67 @@
   }
   .letreiro-icon { flex-shrink: 0 !important; }
 }
+
+/* ================================================================
+   BIGBUUM — FIXES FINAIS (cole no FIM do style.css)
+   ================================================================ */
+
+/* ── EYEBROW BREAK NO MOBILE ─────────────────────────────── */
+.br-mobile { display: none; }
+
+@media (max-width: 768px) {
+  .br-mobile { display: block; }
+}
+
+/* ── LETREIRO — exibe completo no mobile ─────────────────── */
+@media (max-width: 768px) {
+  .top-label {
+    max-width: calc(100vw - 20px) !important;
+    overflow: visible !important;
+  }
+  .letreiro-frame {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    flex-shrink: 1 !important;
+  }
+  .letreiro-main {
+    font-size: 10.5px !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    flex-shrink: 1 !important;
+  }
+  .letreiro-sub {
+    font-size: 8px !important;
+    white-space: nowrap !important;
+    flex-shrink: 1 !important;
+  }
+  .letreiro-icon { flex-shrink: 0 !important; }
+}
+
+/* ── REMOVE TEXTO "BIGBUUM" ATRÁS DO FORMULÁRIO ──────────── */
+.form-bg-text { display: none !important; }
+
+/* ── FAIXA MARQUEE — dark mode ───────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  .marquee-strip {
+    background: #111111 !important;
+    border-top-color: rgba(198,168,91,0.25) !important;
+    border-bottom-color: rgba(198,168,91,0.25) !important;
+  }
+  .marquee-strip::before {
+    background: linear-gradient(to right, #111111, transparent) !important;
+  }
+  .marquee-strip::after {
+    background: linear-gradient(to left, #111111, transparent) !important;
+  }
+  .marquee-text {
+    color: rgba(255,255,255,0.55) !important;
+  }
+  .marquee-text.highlight {
+    color: var(--gold) !important;
+  }
+  .marquee-dot {
+    background: var(--gold) !important;
+  }
+}
