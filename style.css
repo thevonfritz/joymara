@@ -1,23 +1,36 @@
-/* ================================================================
-   BIGBUUM — style.css  (responsividade mobile)
-   1024 / 900 / 768 / 480 / 400px
-   ================================================================ */
+/* ── Break mobile no eyebrow ─────────────────────────────── */
+.br-mobile { display: none; }
 
-/* ── TABLET GRANDE (≤ 1024px) ────────────────────────────────── */
+/* ── Remove tag nome da Bio ──────────────────────────────── */
+.bio-image-tag { display: none !important; }
+
+/* ── HEADER FLUTUANTE — corrige texto cortado no mobile ──── */
+.top-label {
+  white-space: normal;
+  max-width: calc(100vw - 20px);
+}
+
+.letreiro-frame {
+  flex-wrap: nowrap;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* ── TABLET GRANDE (≤ 1024px) ────────────────────────────── */
 @media (max-width: 1024px) {
-  .hero-content { padding: 120px 48px 72px; }
+  .hero-content { padding: 100px 48px 16px; }
   .bio-content  { padding: 80px 48px; }
   .cta-inner    { padding: 64px 48px; }
 }
 
-/* ── TABLET (≤ 900px) ─────────────────────────────────────────── */
+/* ── TABLET (≤ 900px) ────────────────────────────────────── */
 @media (max-width: 900px) {
   .top-label      { top: 16px; }
   .letreiro-frame { padding: 11px 22px 11px 20px; gap: 12px; }
   .letreiro-main  { font-size: 13px; }
   .letreiro-sub   { font-size: 9.5px; letter-spacing: 0.2em; }
-  .hero           { align-items: center; min-height: 100svh; }
-  .hero-content   { padding: 60px 36px 60px; gap: 40px; }
+  .hero           { align-items: flex-start; min-height: 85svh; }
+  .hero-content   { padding: 80px 36px 16px; gap: 40px; }
   .hero-headline  { font-size: clamp(30px, 5.5vw, 52px); }
   .hero-card      { max-width: 100%; }
   .authority-layout,
@@ -36,50 +49,101 @@
   .container      { padding: 0 32px; }
 }
 
-/* ── MOBILE (≤ 768px) ─────────────────────────────────────────── */
+/* ── MOBILE (≤ 768px) ────────────────────────────────────── */
 @media (max-width: 768px) {
 
-  /* Letreiro */
-  .top-label      { top: 12px; }
-  .letreiro-frame { padding: 10px 18px 10px 16px; gap: 10px; }
-  .letreiro-main  { font-size: 12px; letter-spacing: 0.05em; }
-  .letreiro-sub   { font-size: 9px; letter-spacing: 0.18em; }
+  /* Break no eyebrow */
+  .br-mobile { display: block; }
 
-  /* Hero fundo */
-  .hero { min-height: 100svh; align-items: center; }
+  /* Header flutuante — texto completo */
+  .top-label {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    max-width: calc(100vw - 16px);
+    padding: 0;
+    white-space: normal;
+  }
+  .letreiro-frame {
+    width: auto;
+    max-width: calc(100vw - 16px);
+    padding: 8px 16px;
+    gap: 8px;
+    box-sizing: border-box;
+    flex-wrap: nowrap;
+    overflow: visible;
+  }
+  .letreiro-main {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: visible;
+    max-width: none;
+    flex-shrink: 1;
+  }
+  .letreiro-sep { display: none; }
+  .letreiro-sub {
+    font-size: 8px;
+    white-space: nowrap;
+    flex-shrink: 1;
+  }
+
+  /* Hero — 630px */
+  .hero                { height: 630px; min-height: unset; align-items: flex-start; }
+  .hero-overlay        { background: none; }
+  .hero-overlay-bottom { background: none; }
   .hero-bg {
     background-image: url('img/joyheader1-mobile.png') !important;
-    background-position: 72% center;
+    background-position: 72% top;
     background-size: cover;
     background-attachment: scroll;
   }
-  .hero-overlay {
-    background: linear-gradient(
-      160deg,
-      rgba(0,0,0,0.58) 0%,
-      rgba(0,0,0,0.32) 55%,
-      rgba(0,0,0,0.12) 100%
-    );
-  }
-  .hero-overlay-bottom {
-    height: 160px;
-    background: linear-gradient(to top, rgba(0,0,0,0.38), transparent);
-  }
 
   /* Hero conteúdo */
-  .hero-content   { padding: 90px 24px 48px; gap: 32px; }
-  .hero-text      { max-width: 100%; }
-  .hero-eyebrow   { font-size: 8px; letter-spacing: 0.20em; }
-  .hero-headline  { font-size: clamp(20px, 6.5vw, 32px); line-height: 1.15; }
-  .hero-sub       { font-size: 12px; line-height: 1.7; }
-  .hero-card      { max-width: 100%; padding: 22px 22px 22px 26px; }
-  .hero-card p    { font-size: 12px; line-height: 1.65; }
-  .card-address   { font-size: 8px; }
-  .scroll-indicator { display: none; }
+  .hero-content {
+    padding: 58px 16px 16px;
+    gap: 12px;
+    justify-content: flex-start;
+    flex-direction: column;
+  }
+  .hero-text { max-width: 58%; }
 
-  /* Botões */
-  .btn-primary { font-size: 10px; padding: 13px 20px; }
-  .btn-outline { font-size: 11px; padding: 13px 22px; width: 100%; justify-content: center; }
+  .hero-eyebrow::before {
+    display: none !important;
+    content: none !important;
+  }
+  .hero-eyebrow {
+    font-size: 7px;
+    letter-spacing: 0.14em;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    max-width: 100%;
+    line-height: 1.5;
+  }
+  .hero-headline { font-size: clamp(16px, 5.2vw, 24px); line-height: 1.18; }
+  .hero-sub      { font-size: 10.5px; line-height: 1.6; max-width: 100%; }
+
+  /* Card */
+  .hero-card {
+    max-width: 100%;
+    width: 100%;
+    padding: 16px 16px 16px 20px;
+    margin-top: 4px;
+  }
+  .hero-card p  { font-size: 11px; line-height: 1.55; }
+  .card-address { font-size: 7.5px; margin-top: 8px; }
+
+  /* Botão */
+  .btn-primary {
+    font-size: 9.5px;
+    padding: 12px 18px;
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .btn-outline      { display: none; }
+  .scroll-indicator { display: none; }
 
   /* Geral */
   .container       { padding: 0 24px; }
@@ -111,19 +175,12 @@
   .field-group input { font-size: 15px; }
   .btn-form          { font-size: 11px; padding: 18px 20px; }
 
-  /* Bio — sobreposição semicircular com sombra */
-  .bio-section        { padding: 0; }
-  .bio-layout         { grid-template-columns: 1fr; min-height: unset; height: auto; gap: 0; }
-  .bio-image-col      { height: 72vw; max-height: 340px; min-height: unset; margin-bottom: 0; }
-  .bio-image-frame    { border-radius: 0; height: 100%; }
+  /* Bio */
+  .bio-section         { padding: 0; }
+  .bio-layout          { grid-template-columns: 1fr; min-height: unset; height: auto; gap: 0; }
+  .bio-image-col       { height: 72vw; max-height: 340px; min-height: unset; margin-bottom: 0; }
+  .bio-image-frame     { border-radius: 0; height: 100%; }
   .bio-image-frame img { height: 100%; object-fit: cover; object-position: center top; border-radius: 0; }
-  .bio-image-tag {
-    top: 16px !important;
-    left: 16px !important;
-    font-size: 13px;
-    padding: 10px 14px;
-    border-radius: 10px;
-  }
   .bio-content {
     padding: 36px 24px 52px;
     margin-top: -28px;
@@ -131,7 +188,7 @@
     background: var(--gray-soft);
     position: relative;
     z-index: 2;
-    box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 -12px 32px rgba(0,0,0,0.18);
   }
   .bio-highlights     { margin: 28px 0; }
   .bio-highlight-item { padding: 18px 12px; gap: 14px; }
@@ -140,10 +197,7 @@
 
   /* CTA */
   .cta-section { min-height: 80svh; padding: 40px 0; }
-  .cta-bg {
-    background-position: center 20%;
-    background-attachment: scroll;
-  }
+  .cta-bg      { background-position: center 20%; background-attachment: scroll; }
   .cta-bg-overlay {
     background: linear-gradient(
       to bottom,
@@ -180,28 +234,29 @@
   .lang-text    { font-size: 10px; }
 }
 
-/* ── MOBILE LANDSCAPE (celular deitado) ───────────────────────── */
+/* ── MOBILE LANDSCAPE ────────────────────────────────────── */
 @media (max-width: 768px) and (orientation: landscape) {
-  .hero-bg {
-    background-image: url('img/joyheader1-mobile-landscape.png') !important;
-    background-position: 65% center;
-  }
-  .hero          { min-height: 100svh; }
-  .hero-content  { padding: 70px 24px 32px; gap: 20px; }
+  .hero-bg       { background-image: url('img/joyheader1-mobile-landscape.png') !important; background-position: 65% center; }
+  .hero          { height: 630px; min-height: unset; }
+  .hero-content  { padding: 68px 24px 16px; gap: 20px; }
+  .hero-text     { max-width: 55%; }
   .hero-headline { font-size: clamp(18px, 5vw, 28px); }
-  .hero-card     { padding: 16px 20px 16px 22px; }
+  .hero-card     { padding: 14px 18px 14px 20px; }
   .hero-card p   { font-size: 11px; }
 }
 
-/* ── MOBILE PEQUENO (≤ 480px) ─────────────────────────────────── */
+/* ── MOBILE PEQUENO (≤ 480px) ────────────────────────────── */
 @media (max-width: 480px) {
-  .letreiro-frame { padding: 9px 16px; gap: 8px; }
-  .letreiro-main  { font-size: 11.5px; }
-  .letreiro-sub   { font-size: 8.5px; letter-spacing: 0.14em; }
-  .hero-content   { padding: 85px 20px 44px; gap: 28px; }
-  .hero-headline  { font-size: clamp(18px, 6vw, 28px); }
-  .hero-sub       { font-size: 11.5px; }
-  .hero-card      { padding: 20px 20px 20px 22px; }
+  .hero           { height: 630px; }
+  .letreiro-frame { padding: 7px 12px; gap: 6px; }
+  .letreiro-main  { font-size: 10.5px; }
+  .letreiro-sub   { font-size: 7.5px; }
+  .hero-content   { padding: 54px 14px 14px; gap: 10px; }
+  .hero-text      { max-width: 56%; }
+  .hero-headline  { font-size: clamp(15px, 5vw, 22px); }
+  .hero-sub       { font-size: 10px; }
+  .hero-card      { padding: 14px 14px 14px 16px; }
+  .hero-card p    { font-size: 10.5px; }
   .bio-image-col  { height: 75vw; max-height: 300px; }
   .bio-content    { margin-top: -24px; border-radius: 24px 24px 0 0; box-shadow: 0 -10px 28px rgba(0,0,0,0.16); }
   .stat-num       { font-size: 22px; }
@@ -210,21 +265,95 @@
   .cta-bg         { background-position: center 18%; }
 }
 
-/* ── MOBILE MUITO PEQUENO (≤ 400px) ──────────────────────────── */
+/* ── MOBILE MUITO PEQUENO (≤ 400px) ─────────────────────── */
 @media (max-width: 400px) {
-  .letreiro-sub   { display: none; }
+  .hero           { height: 630px; }
   .letreiro-sep   { display: none; }
-  .letreiro-frame { padding: 9px 14px; }
-  .letreiro-main  { font-size: 11px; }
-  .hero-headline  { font-size: 18px; line-height: 1.2; }
-  .hero-content   { padding: 80px 18px 36px; gap: 24px; }
-  .hero-bg        { background-position: 78% center; }
+  .letreiro-sub   { display: none; }
+  .letreiro-frame { padding: 7px 12px; }
+  .letreiro-main  { font-size: 10px; }
+  .hero-content   { padding: 50px 12px 12px; gap: 8px; }
+  .hero-text      { max-width: 54%; }
+  .hero-headline  { font-size: 15px; line-height: 1.2; }
+  .hero-bg        { background-position: 78% top; }
   .hero-sub       { font-size: 11px; }
-  .hero-card      { padding: 18px 18px 18px 20px; }
+  .hero-card      { padding: 16px 16px 16px 18px; }
   .bio-content    { margin-top: -20px; border-radius: 20px 20px 0 0; box-shadow: 0 -8px 24px rgba(0,0,0,0.14); }
   .stats-row      { grid-template-columns: 1fr; gap: 6px; }
   .cta-bg         { background-position: center 15%; }
   .cta-inner      { padding: 36px 18px; margin: 0 10px; }
   .cta-title      { font-size: 23px; }
-  .container      { padding: 0 18px; }
+  .container      { padding: 0 16px; }
+}
+
+/* ================================================================
+   BIGBUUM — FIXES MOBILE (cole no FIM do style.css)
+   ================================================================ */
+
+/* ── EYEBROW BREAK NO MOBILE ── */
+.br-mobile { display: none; }
+
+@media (max-width: 768px) {
+  .br-mobile { display: block; }
+}
+
+/* ── LETREIRO — exibe completo no mobile ── */
+@media (max-width: 768px) {
+  .top-label {
+    max-width: calc(100vw - 20px) !important;
+    white-space: normal !important;
+    overflow: visible !important;
+  }
+  .letreiro-frame {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    flex-shrink: 1 !important;
+  }
+  .letreiro-main {
+    font-size: 10.5px !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    flex-shrink: 1 !important;
+  }
+  .letreiro-sub {
+    font-size: 8px !important;
+    white-space: nowrap !important;
+    flex-shrink: 1 !important;
+  }
+  .letreiro-icon {
+    flex-shrink: 0 !important;
+  }
+}
+
+/* ── EYEBROW BREAK ── */
+.br-mobile { display: none; }
+@media (max-width: 768px) {
+  .br-mobile { display: block; }
+}
+
+/* ── LETREIRO COMPLETO NO MOBILE ── */
+@media (max-width: 768px) {
+  .top-label {
+    max-width: calc(100vw - 20px) !important;
+    overflow: visible !important;
+  }
+  .letreiro-frame {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    flex-shrink: 1 !important;
+  }
+  .letreiro-main {
+    font-size: 10.5px !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    flex-shrink: 1 !important;
+  }
+  .letreiro-sub {
+    font-size: 8px !important;
+    white-space: nowrap !important;
+    flex-shrink: 1 !important;
+  }
+  .letreiro-icon { flex-shrink: 0 !important; }
 }
